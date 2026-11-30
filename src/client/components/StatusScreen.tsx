@@ -47,7 +47,7 @@ export function StatusScreen({
         {logo ? (
           <img
             src="/transparent-logo.png"
-            alt="OpenSEO"
+            alt="Brownie SEO"
             className="size-10 rounded-lg"
           />
         ) : null}
