@@ -91,7 +91,7 @@ function AiPage() {
       <div className="mx-auto max-w-7xl">
         <PageHeader
           title="Agent setup"
-          description="The most powerful way to use OpenSEO is through the AI agent you already use. Set it up once, then ask it anything."
+          description="The most powerful way to use Brownie SEO is through the AI agent you already use. Set it up once, then ask it anything."
         />
 
         <Tabs
@@ -121,7 +121,7 @@ function AiPage() {
                       </CardTitle>
                       <CardDescription>
                         Paste the setup prompt into your agent to connect
-                        OpenSEO and install its SEO skills. It will guide you
+                        Brownie SEO and install its SEO skills. It will guide you
                         through any manual steps.
                       </CardDescription>
                     </CardHeader>
@@ -172,7 +172,7 @@ function AiPage() {
                       </CardTitle>
                       <CardDescription>
                         Already connected? Paste the update prompt into your
-                        agent to get the latest OpenSEO skills while preserving
+                        agent to get the latest Brownie SEO skills while preserving
                         your connection settings and personal edits.
                       </CardDescription>
                     </CardHeader>
@@ -288,7 +288,7 @@ function EveryAppAgentSetup() {
             <h2>Connect your agent to Every App</h2>
           </CardTitle>
           <CardDescription>
-            Every App has one address for your agent, and it covers OpenSEO and
+            Every App has one address for your agent, and it covers Brownie SEO and
             your other apps. Connect it once.
           </CardDescription>
         </CardHeader>
@@ -309,8 +309,8 @@ function EveryAppAgentSetup() {
             <h2>Install the SEO skills</h2>
           </CardTitle>
           <CardDescription>
-            Run this in a terminal to add OpenSEO's skills to your agent. They
-            use OpenSEO through your Every App connection.
+            Run this in a terminal to add Brownie SEO's skills to your agent. They
+            use Brownie SEO through your Every App connection.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-x-5 gap-y-3">

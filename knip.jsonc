@@ -7,6 +7,9 @@
     "src/audit-worker.ts",
     // Docker self-hosting entry (wrangler.standalone.json)
     "src/standalone-server.ts",
+    // Brownie SEO: the "Move to Every App" card is no longer rendered in
+    // Settings, but the transfer feature is kept intact.
+    "src/client/features/every-app/MoveToEveryAppSettings.tsx",
     // Separately bundled MCP App, served as an inline HTML resource.
     "src/client/widgets/main.tsx",
     // Every App manifest and Worker, read by the everyapp CLI and the

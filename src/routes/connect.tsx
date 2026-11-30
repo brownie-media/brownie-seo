@@ -68,11 +68,11 @@ function ConnectPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Connecting OpenSEO"
+        title="Connecting Brownie SEO"
         helperText="This takes a few seconds. You'll go back to your AI app when it's done."
         footer={
           <p className="text-center text-sm text-muted-foreground">
-            Already have an OpenSEO account?{" "}
+            Already have an Brownie SEO account?{" "}
             <a href={signInHref} className="underline">
               Sign in
             </a>

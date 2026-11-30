@@ -3,7 +3,7 @@ import { Package } from "lucide-react";
 import { CopyButton } from "@/client/components/CopyButton";
 
 export const AGENT_SETUP_DESCRIPTION =
-  "Paste this prompt into your agent to automatically configure OpenSEO for you.";
+  "Paste this prompt into your agent to automatically configure Brownie SEO for you.";
 
 export function AgentSetupPanel({
   prompt,
@@ -28,7 +28,7 @@ export function AgentSetupPanel({
             <Package className="size-5 text-muted-foreground" />
           </span>
           <div>
-            <p className="text-sm font-medium">OpenSEO plugin</p>
+            <p className="text-sm font-medium">Brownie SEO plugin</p>
             <p className="mt-1 text-xs text-muted-foreground">
               MCP connection + SEO skills
             </p>

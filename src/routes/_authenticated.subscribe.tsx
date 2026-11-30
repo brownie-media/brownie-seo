@@ -307,7 +307,7 @@ function SubscribePage() {
         <div className="mx-auto max-w-md space-y-2 text-center">
           <img
             src="/transparent-logo.png"
-            alt="OpenSEO"
+            alt="Brownie SEO"
             className="mx-auto mb-4 size-10 rounded-lg"
           />
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -316,8 +316,8 @@ function SubscribePage() {
               : isUpgradeFlow
                 ? "Upgrade your plan"
                 : firstName
-                  ? `Welcome to OpenSEO, ${firstName}!`
-                  : "Welcome to OpenSEO!"}
+                  ? `Welcome to Brownie SEO, ${firstName}!`
+                  : "Welcome to Brownie SEO!"}
           </h1>
           <p className="text-sm text-balance text-muted-foreground">
             SEO on your terms. All your SEO tools in one place at a fair price.
