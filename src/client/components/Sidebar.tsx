@@ -30,7 +30,7 @@ import {
 } from "@/client/components/ui/sidebar";
 
 const navButtonClass =
-  "relative text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:before:absolute data-active:before:inset-y-1 data-active:before:left-0 data-active:before:w-[3px] data-active:before:rounded-r-full data-active:before:bg-primary";
+  "text-sidebar-foreground hover:bg-sidebar-accent/60 data-active:bg-sidebar-accent data-active:font-semibold data-active:text-sidebar-accent-foreground";
 
 function SidebarNavLink({
   icon: Icon,
@@ -61,7 +61,7 @@ function SidebarNavLink({
       aria-disabled={placeholder || undefined}
       className={navButtonClass}
     >
-      <Icon className="size-4" />
+      <Icon className="size-4 text-primary" />
       <span>{label}</span>
     </SidebarMenuButton>
   );
@@ -115,7 +115,7 @@ export function Sidebar({
   const onSamRoute = pathname.includes("/sam");
 
   return (
-    <UiSidebar variant="inset" collapsible="offcanvas" className="md:!p-0">
+    <UiSidebar variant="floating" collapsible="offcanvas">
       <SidebarHeader
         className={cn("gap-0 px-3 pb-1", everyApp ? "pt-2" : "pt-3")}
       >
@@ -123,9 +123,26 @@ export function Sidebar({
         <Link
           to="/"
           onClick={() => setOpenMobile(false)}
-          className="px-1 pb-2 text-base font-semibold text-sidebar-foreground"
+          className="mb-2 flex items-center gap-2.5 rounded-lg px-1 py-1 hover:bg-sidebar-accent/60"
         >
-          Brownie SEO
+          <span className="inline-flex size-9 shrink-0">
+            <img
+              src="/brand/logo-light-mode.png"
+              alt=""
+              className="logo-on-light size-9 ring-1 ring-border"
+            />
+            <img
+              src="/brand/logo-dark-mode.png"
+              alt=""
+              className="logo-on-dark size-9 ring-1 ring-border"
+            />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[13px] leading-snug font-semibold text-sidebar-foreground">
+              Brownie Media
+            </span>
+            <span className="block text-[11px] text-muted-foreground">SEO</span>
+          </span>
         </Link>
         <ProjectSwitcher
           activeProjectId={projectId}

@@ -152,13 +152,21 @@ function SignInPage() {
 
   return (
     <AuthPageCard
-      title="Sign in"
+      title="Brownie SEO"
+      helperText="Keyword research, site audits and AI search in one place."
       footer={
         emailOnly ? (
-          <p className="text-sm text-foreground/50">
-            Need an account? Ask an administrator for an invitation. Forgot your
-            password? Ask your server administrator to reset it.
-          </p>
+          <div className="space-y-3 text-[13px] text-muted-foreground">
+            <p>Need access or a password reset? Ask Deepak.</p>
+            <a
+              href="https://app.browniemedia.co/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs hover:text-foreground hover:underline"
+            >
+              Privacy Policy
+            </a>
+          </div>
         ) : isHostedMode ? (
           <div
             className={
@@ -221,11 +229,10 @@ function SignInPage() {
             <form.AppField name="email">
               {(field) => (
                 <field.TextField
-                  label="Email address"
-                  hideLabel
+                  label="Email"
                   className={authInputClassName}
                   type="email"
-                  placeholder="Email address..."
+                  placeholder="you@browniemedia.co"
                   autoComplete="email"
                   required
                 />
@@ -235,10 +242,9 @@ function SignInPage() {
               {(field) => (
                 <field.TextField
                   label="Password"
-                  hideLabel
                   className={authInputClassName}
                   type="password"
-                  placeholder="Password..."
+                  placeholder="Enter your password"
                   autoComplete="current-password"
                   required
                 />
@@ -264,7 +270,7 @@ function SignInPage() {
                       className={authSubmitClassName}
                       pending={isSubmitting}
                     >
-                      {isSubmitting ? "Signing in..." : "Sign in"}
+                      {isSubmitting ? "Signing In" : "Sign In"}
                     </Button>
                   </>
                 );

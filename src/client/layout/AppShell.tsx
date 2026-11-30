@@ -114,7 +114,7 @@ export function AuthenticatedAppLayout({
         projectPending={sidebarProjectPending}
         ready={ready}
       />
-      <SidebarInset className="min-h-0 overflow-hidden md:!m-0 md:!mt-2 md:!rounded-none md:!rounded-tl-lg md:border-l md:border-t md:border-sidebar-border md:!shadow-none">
+      <SidebarInset className="min-h-0 overflow-hidden">
         <TopBar />
         <SeoApiStatusBanners
           shouldShowSeoApiWarning={shouldShowSeoApiWarning}
@@ -145,7 +145,7 @@ export function AuthenticatedAppLayout({
 // menu at the top right on every screen.
 function TopBar() {
   return (
-    <div className="flex shrink-0 items-center gap-1 border-b border-border bg-card px-2 py-1.5 md:border-b-0 md:bg-transparent md:px-6 md:pt-3 md:pb-0">
+    <div className="glass relative z-10 flex h-14 shrink-0 items-center gap-1 px-2 md:mx-2 md:mt-2 md:h-12 md:rounded-2xl md:px-3">
       <SidebarTrigger aria-label="Toggle sidebar" className="md:hidden" />
       <Link to="/" className="ml-1 font-semibold text-foreground md:hidden">
         Brownie SEO

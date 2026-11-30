@@ -24,9 +24,9 @@ export const authRedirectSearchSchema = z.object({
 // The auth forms keep their pre-shadcn look: white inputs with 16px text, and a
 // soft grey submit button.
 export const authInputClassName =
-  "border-foreground/20 bg-card text-base md:text-base";
+  "h-11 rounded-xl border-input bg-card text-base md:text-[15px]";
 export const authSubmitClassName =
-  "w-full border-border bg-[color-mix(in_oklab,var(--card),var(--foreground)_8%)] font-semibold hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_12%)]";
+  "h-11 w-full rounded-full border-transparent bg-primary text-[15px] font-medium text-primary-foreground hover:bg-primary/90";
 
 export function useAuthPageState(redirect: string | undefined) {
   const redirectTo = getCurrentAuthRedirect(redirect);
@@ -223,17 +223,20 @@ export function AuthPageCard({
   className?: string;
 }) {
   return (
-    <div className={cn("w-full max-w-xs space-y-6", className)}>
-      <div className="space-y-3 text-center">
-        <img
-          src="/transparent-logo.png"
-          alt="Brownie SEO"
-          className="mx-auto size-10 rounded-lg"
-        />
+    <div
+      className={cn(
+        "relative z-10 w-full max-w-sm space-y-6 rounded-3xl bg-card p-6 shadow-xl sm:p-8",
+        className,
+      )}
+    >
+      <div className="space-y-4 text-center">
+        <BrandLogo />
         <div>
-          <h1 className="text-xl font-semibold text-balance">{title}</h1>
+          <h1 className="text-balance">{title}</h1>
           {helperText ? (
-            <p className="mt-1 text-sm text-muted-foreground">{helperText}</p>
+            <p className="mt-1.5 text-[15px] text-muted-foreground">
+              {helperText}
+            </p>
           ) : null}
         </div>
       </div>
@@ -245,13 +248,33 @@ export function AuthPageCard({
   );
 }
 
+// The Brownie Media mark, square corners like every Brownie tool, in a light
+// and a dark version.
+function BrandLogo() {
+  const img = "size-16 ring-1 ring-border";
+  return (
+    <span className="mx-auto inline-flex size-16">
+      <img
+        src="/brand/logo-light-mode.png"
+        alt="Brownie Media"
+        className={`logo-on-light ${img}`}
+      />
+      <img
+        src="/brand/logo-dark-mode.png"
+        alt="Brownie Media"
+        className={`logo-on-dark ${img}`}
+      />
+    </span>
+  );
+}
+
 export function AuthPageShell({ children }: { children: React.ReactNode }) {
   return (
     // `h-[100dvh]` + `overflow-y-auto` makes this a scroll container, and the
     // auto-margin child centers when it fits but stays fully reachable (top and
     // bottom) when it's taller than the viewport. Plain `justify-center` clips
     // the overflow with no way to scroll to it.
-    <div className="flex h-[100dvh] flex-col items-center overflow-y-auto bg-background p-4">
+    <div className="login-bg flex h-[100dvh] flex-col items-center overflow-y-auto p-4">
       <div className="m-auto flex w-full flex-col items-center">{children}</div>
     </div>
   );
