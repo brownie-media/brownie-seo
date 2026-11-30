@@ -1,0 +1,10 @@
+# Brownie SEO: exposes the stack's nginx (`web`) at https://seo.browniemedia.co
+# through the VPS's existing host-network Traefik (traefik-urf4).
+services:
+  web:
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.brownie-seo.rule=Host(`seo.browniemedia.co`)
+      - traefik.http.routers.brownie-seo.entrypoints=websecure
+      - traefik.http.routers.brownie-seo.tls.certresolver=letsencrypt
+      - traefik.http.services.brownie-seo.loadbalancer.server.port=80
