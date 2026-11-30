@@ -35,6 +35,8 @@ export const user = sqliteTable("user", {
   // delete must not fail because a user's last-active pointer references it.
   lastActiveOrganizationId: text("last_active_organization_id"),
   // Miles or km for Local SEO distances. Null until the user picks one in
+  // Brownie SEO profile page: the user's own phone number.
+  phone: text("phone"),
   // Settings; until then the visitor's country decides.
   distanceUnit: text("distance_unit", {
     enum: [DistanceUnit.Mi, DistanceUnit.Km],

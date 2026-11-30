@@ -71,7 +71,15 @@ export default defineConfig(
     // The client reads the same AUTH_MODE, so both sides agree.
     const everyApp = env.AUTH_MODE === "everyapp";
 
+    // Brownie house version: the IST build date, shown at the sidebar foot.
+    const appVersion = new Date()
+      .toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })
+      .replaceAll("-", ".");
+
     return {
+      define: {
+        "import.meta.env.VITE_APP_VERSION": JSON.stringify(appVersion),
+      },
       // Static files (favicons, manifest) live beside the app code instead of at
       // the repo root.
       publicDir: "src/public",
