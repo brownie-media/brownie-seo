@@ -33,6 +33,8 @@ export const user = pgTable("user", {
   // sign-in (validated against a live membership first). Not a FK: an org
   // delete must not fail because a user's last-active pointer references it.
   lastActiveOrganizationId: text("last_active_organization_id"),
+  // Brownie SEO profile page: the user's own phone number.
+  phone: text("phone"),
   // Miles or km for Local SEO distances. Null until the user picks one in
   // Settings; until then the visitor's country decides.
   distanceUnit: text("distance_unit", {

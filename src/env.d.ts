@@ -158,6 +158,8 @@ interface ImportMetaEnv {
   readonly TURNSTILE_SITE_KEY?: string;
   readonly OPENAI_SIWC_CLIENT_ID?: string;
   readonly VITE_E2E_DOMAIN_FIXTURES?: string;
+  /** Brownie house version: the IST build date, set in vite.config.ts. */
+  readonly VITE_APP_VERSION: string;
   readonly VITE_E2E_KEYWORD_FIXTURES?: string;
   readonly VITE_OPENSEO_LEGACY_DOCKER?: string;
 }

@@ -9,6 +9,8 @@ import {
 } from "@/client/layout/AppShellParts";
 import { GscReEngagementModal } from "@/client/features/gsc/GscReEngagementModal";
 import { Sidebar } from "@/client/components/Sidebar";
+import { UserMenu } from "@/client/components/UserMenu";
+import { usesBetterAuthClient } from "@/lib/auth-mode";
 import { BILLING_ROUTE } from "@/shared/billing";
 import { getSeoApiKeyStatus } from "@/serverFunctions/config";
 import { getLastProjectId } from "@/client/lib/active-project";
@@ -113,7 +115,7 @@ export function AuthenticatedAppLayout({
         ready={ready}
       />
       <SidebarInset className="min-h-0 overflow-hidden md:!m-0 md:!mt-2 md:!rounded-none md:!rounded-tl-lg md:border-l md:border-t md:border-sidebar-border md:!shadow-none">
-        <MobileTopBar />
+        <TopBar />
         <SeoApiStatusBanners
           shouldShowSeoApiWarning={shouldShowSeoApiWarning}
           seoApiKeyStatusError={seoApiKeyStatusError}
@@ -139,13 +141,18 @@ export function AuthenticatedAppLayout({
   );
 }
 
-function MobileTopBar() {
+// Brownie house header: the sidebar toggle and name on phones, and the account
+// menu at the top right on every screen.
+function TopBar() {
   return (
-    <div className="flex shrink-0 items-center gap-1 border-b border-border bg-card px-2 py-1.5 md:hidden">
-      <SidebarTrigger aria-label="Toggle sidebar" />
-      <Link to="/" className="ml-1 font-semibold text-foreground">
+    <div className="flex shrink-0 items-center gap-1 border-b border-border bg-card px-2 py-1.5 md:border-b-0 md:bg-transparent md:px-6 md:pt-3 md:pb-0">
+      <SidebarTrigger aria-label="Toggle sidebar" className="md:hidden" />
+      <Link to="/" className="ml-1 font-semibold text-foreground md:hidden">
         Brownie SEO
       </Link>
+      <div className="ml-auto">
+        {usesBetterAuthClient() ? <UserMenu /> : null}
+      </div>
     </div>
   );
 }

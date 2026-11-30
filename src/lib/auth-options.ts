@@ -2,6 +2,12 @@ export const HOSTED_PASSWORD_MIN_LENGTH = 8;
 export const HOSTED_PASSWORD_MAX_LENGTH = 128;
 
 export const userAdditionalFields = {
+  // Brownie SEO profile page: the user's own phone number, editable by them.
+  phone: {
+    type: "string" as const,
+    required: false as const,
+    input: true as const,
+  },
   analyticsOptedOut: {
     type: "boolean" as const,
     defaultValue: () => false,

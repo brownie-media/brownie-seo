@@ -1,22 +1,9 @@
 import { Link, useLocation, useMatchRoute } from "@tanstack/react-router";
 import type { LinkOptions } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState, type ComponentType } from "react";
-import { toast } from "sonner";
+import { type ComponentType } from "react";
 import { cn } from "cn";
-import {
-  ArrowLeftRight,
-  Check,
-  ChevronLeft,
-  CircleHelp,
-  CreditCard,
-  LogOut,
-  Settings,
-  User,
-} from "lucide-react";
-import { organizationContextQueryOptions } from "@/client/features/team/organizationQueries";
-import { switchOrganization } from "@/serverFunctions/organization";
-import { clearLastProjectId } from "@/client/lib/active-project";
+import { ChevronLeft, CircleHelp, Settings } from "lucide-react";
 import {
   connectNavGroup,
   getProjectNavGroups,
@@ -26,15 +13,8 @@ import {
   SamChatListSkeleton,
   SamSidebarPanel,
 } from "@/client/features/sam/SamSidebarPanel";
-import { ThemePreferenceRadio } from "@/client/components/ThemePreferenceMenuItems";
-import { getStandardErrorMessage } from "@/client/lib/error-messages";
-import { signOutAndRedirect, useSession } from "@/lib/auth-client";
-import {
-  isEveryAppClientAuthMode,
-  isHostedClientAuthMode,
-} from "@/lib/auth-mode";
+import { isEveryAppClientAuthMode } from "@/lib/auth-mode";
 import { everyAppAccountQueryOptions } from "@/client/features/every-app/everyAppAccountQueries";
-import { BILLING_ROUTE } from "@/shared/billing";
 import {
   Sidebar as UiSidebar,
   SidebarContent,
@@ -46,18 +26,8 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSkeleton,
   useSidebar,
 } from "@/client/components/ui/sidebar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/client/components/ui/dropdown-menu";
 
 const navButtonClass =
   "relative text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:before:absolute data-active:before:inset-y-1 data-active:before:left-0 data-active:before:w-[3px] data-active:before:rounded-r-full data-active:before:bg-primary";
@@ -207,7 +177,7 @@ export function Sidebar({
           </nav>
         )}
       </SidebarContent>
-      <AccountFooter ready={ready} />
+      <AccountFooter />
     </UiSidebar>
   );
 }
@@ -240,41 +210,9 @@ function EveryAppLink() {
   );
 }
 
-function AccountFooter({ ready }: { ready: boolean }) {
-  const { data: session } = useSession();
-  const { setOpenMobile } = useSidebar();
-  const everyAppAccountQuery = useQuery({
-    ...everyAppAccountQueryOptions(),
-    enabled: everyApp,
-  });
-  const email = everyApp
-    ? everyAppAccountQuery.data?.email
-    : session?.user?.email;
-  const [isSwitching, setIsSwitching] = useState(false);
-  const orgContextQuery = useQuery({
-    ...organizationContextQueryOptions(),
-    enabled: Boolean(email) && !everyApp,
-  });
-  const organizations = everyApp
-    ? []
-    : (orgContextQuery.data?.organizations ?? []);
-  const activeOrganizationId = orgContextQuery.data?.organizationId;
-
-  async function handleSwitchOrganization(organizationId: string) {
-    if (isSwitching || organizationId === activeOrganizationId) return;
-    setIsSwitching(true);
-    try {
-      await switchOrganization({ data: { organizationId } });
-      // The remembered project belongs to the old workspace; without this,
-      // "/" would open it before the access check bounces back.
-      clearLastProjectId();
-      window.location.assign("/");
-    } catch (error) {
-      toast.error(getStandardErrorMessage(error));
-      setIsSwitching(false);
-    }
-  }
-
+// Brownie house sidebar foot: help, settings, then the build version and the
+// Privacy Policy. The account itself lives in the top-right menu (UserMenu).
+function AccountFooter() {
   return (
     <UiSidebarFooter className="gap-0 border-t border-sidebar-border pb-safe">
       <SidebarMenu>
@@ -283,110 +221,23 @@ function AccountFooter({ ready }: { ready: boolean }) {
           label="Help & Community"
           linkProps={{ to: "/support" }}
         />
-        {everyApp ? (
-          <SidebarNavLink
-            icon={Settings}
-            label="Settings"
-            linkProps={{ to: "/settings" }}
-          />
-        ) : email ? (
-          <SidebarMenuItem>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <SidebarMenuButton
-                    className={navButtonClass}
-                    aria-label="Open account menu"
-                  />
-                }
-              >
-                <User className="size-4" />
-                <span className="truncate" data-ph-mask>
-                  {email}
-                </span>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent side="top" className="w-56">
-                {organizations.length > 1 ? (
-                  <>
-                    <DropdownMenuGroup>
-                      <DropdownMenuLabel className="flex items-center gap-1.5">
-                        <ArrowLeftRight className="size-3" />
-                        Organization
-                      </DropdownMenuLabel>
-                      {organizations.map((organization) => (
-                        <DropdownMenuItem
-                          key={organization.organizationId}
-                          disabled={isSwitching}
-                          onClick={() =>
-                            void handleSwitchOrganization(
-                              organization.organizationId,
-                            )
-                          }
-                        >
-                          <span className="truncate">
-                            {organization.organizationName}
-                          </span>
-                          {organization.organizationId ===
-                          activeOrganizationId ? (
-                            <Check className="ml-auto size-4" />
-                          ) : null}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuGroup>
-                    <DropdownMenuSeparator />
-                  </>
-                ) : null}
-                <DropdownMenuItem
-                  render={
-                    <Link to="/settings" onClick={() => setOpenMobile(false)} />
-                  }
-                >
-                  <Settings className="size-4" />
-                  Settings
-                </DropdownMenuItem>
-                {isHostedClientAuthMode() ? (
-                  <DropdownMenuItem
-                    render={
-                      <Link
-                        to={BILLING_ROUTE}
-                        onClick={() => setOpenMobile(false)}
-                      />
-                    }
-                  >
-                    <CreditCard className="size-4" />
-                    Billing
-                  </DropdownMenuItem>
-                ) : null}
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>Theme</DropdownMenuLabel>
-                  <div className="px-1 pb-1">
-                    <ThemePreferenceRadio />
-                  </div>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={() => signOutAndRedirect()}
-                >
-                  <LogOut className="size-4" />
-                  Sign out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </SidebarMenuItem>
-        ) : ready ? (
-          <SidebarNavLink
-            icon={Settings}
-            label="Settings"
-            linkProps={{ to: "/settings" }}
-          />
-        ) : (
-          // The account row's slot while the session loads.
-          <SidebarMenuItem>
-            <SidebarMenuSkeleton showIcon />
-          </SidebarMenuItem>
-        )}
+        <SidebarNavLink
+          icon={Settings}
+          label="Settings"
+          linkProps={{ to: "/settings" }}
+        />
       </SidebarMenu>
+      <p className="px-3 pt-2 pb-1 text-xs text-muted-foreground">
+        v{import.meta.env.VITE_APP_VERSION} ·{" "}
+        <a
+          href="https://app.browniemedia.co/privacy"
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-foreground hover:underline"
+        >
+          Privacy Policy
+        </a>
+      </p>
     </UiSidebarFooter>
   );
 }
